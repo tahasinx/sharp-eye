@@ -1,0 +1,25 @@
+# docker compose up --build, then open http://localhost:8000
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: eye
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-local-only}
+    volumes: ["database:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"], interval: 3s, timeout: 3s, retries: 30 }
+  app:
+    build: .
+    depends_on: { database: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:${DATABASE_PASSWORD:-local-only}@database/eye
+      # true: the invented factory with four lines. false: no products and the account below.
+      DEMO: ${DEMO:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Damage reports go to the Quality Desk app when both are set.
+      QUALITY_DESK_URL: ${QUALITY_DESK_URL:-}
+      QUALITY_DESK_KEY: ${QUALITY_DESK_KEY:-}
+    ports: ["${PORT:-8000}:8000"]
+    restart: unless-stopped
+volumes:
+  database:

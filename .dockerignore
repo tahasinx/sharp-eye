@@ -1,0 +1,7 @@
+.git
+**/node_modules
+web/dist
+data
+docs
+**/__pycache__
+*.egg-info

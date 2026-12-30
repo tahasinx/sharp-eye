@@ -1,0 +1,30 @@
+[project]
+name = "sharp-eye"
+version = "1.0.0"
+description = "Finds damaged products with a camera, taught from a few photos of good ones"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "sqlalchemy>=2.0.30", "alembic>=1.13", "numpy>=2.0", "pillow>=11", "opencv-python-headless>=4.10", "httpx>=0.27"]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sharp_eye", "sharp_eye.migrations", "sharp_eye.migrations.versions"]
+package-data = { "sharp_eye" = ["report.json", "photos/*", "photos/*/*"], "sharp_eye.migrations" = ["script.py.mako"] }
+
+[tool.ruff]
+line-length = 140
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "N", "PL"]
+ignore = ["B008", "PLR2004", "PLR0913", "PLR0911", "N806", "RUF001", "RUF002", "RUF003", "PLC0415", "PLW0603", "N803", "PLR0915", "PLR0917", "RUF059", "RUF007", "E501", "PLR0912", "SIM905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

@@ -1,0 +1,62 @@
+{
+ "good": 800,
+ "damaged": 1600,
+ "faint_ones": 1300,
+ "taught": 24,
+ "named": 0.9172932330827067,
+ "products": {
+  "cap": {
+   "found": 1.0,
+   "faint": 0.9666666666666667,
+   "false": 0.02,
+   "apart": 0.9961666666666666,
+   "place": 1.0,
+   "plain_found": 0.9925,
+   "plain_faint": 0.5366666666666666,
+   "plain_false": 0.0,
+   "plain_apart": 0.9739333333333333
+  },
+  "label": {
+   "found": 1.0,
+   "faint": 0.8133333333333334,
+   "false": 0.0,
+   "apart": 0.997325,
+   "place": 0.9975,
+   "plain_found": 1.0,
+   "plain_faint": 0.6866666666666666,
+   "plain_false": 0.005,
+   "plain_apart": 0.94825
+  },
+  "plate": {
+   "found": 1.0,
+   "faint": 0.9633333333333334,
+   "false": 0.0,
+   "apart": 0.9988166666666667,
+   "place": 1.0,
+   "plain_found": 0.975,
+   "plain_faint": 0.5166666666666667,
+   "plain_false": 0.0,
+   "plain_apart": 0.9364833333333333
+  },
+  "cloth": {
+   "found": 1.0,
+   "faint": 0.325,
+   "false": 0.0,
+   "apart": 0.84389375,
+   "place": 1.0,
+   "plain_found": 0.0825,
+   "plain_faint": 0.0,
+   "plain_false": 0.0,
+   "plain_apart": 0.524175
+  }
+ },
+ "found": 1.0,
+ "faint": 0.7670833333333333,
+ "false": 0.005,
+ "apart": 0.9590505208333333,
+ "place": 0.999375,
+ "plain_found": 0.7625000000000001,
+ "plain_faint": 0.43499999999999994,
+ "plain_false": 0.00125,
+ "plain_apart": 0.8457104166666667
+}

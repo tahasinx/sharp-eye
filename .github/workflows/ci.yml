@@ -1,0 +1,56 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      database:
+        image: postgres:18-alpine
+        env: { POSTGRES_PASSWORD: local-only }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 3s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -e ".[dev,postgres]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - name: The API again, on PostgreSQL
+        run: pytest -q tests/test_api.py
+        env: { TEST_DATABASE_URL: "postgresql+psycopg://postgres:local-only@localhost/postgres" }
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: pip install -e .
+      - run: npm ci
+        working-directory: web
+      - run: npm test && npm run build && npx playwright install --with-deps chromium && npm run e2e
+        working-directory: web
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach
+      - name: The app answers, and serves its page
+        run: |
+          for i in $(seq 90); do curl -fs localhost:8000/health && break || sleep 2; done
+          curl -fs localhost:8000/ | grep "<title>Sharp Eye</title>"
+          curl -fsS -c jar -H 'content-type: application/json' -d '{"email":"viewer@demo.test","password":"camera-demo"}' localhost:8000/api/auth/login
+          curl -fsS -b jar localhost:8000/api/products | head -c 300
+      - if: failure()
+        run: docker compose logs --tail 60
